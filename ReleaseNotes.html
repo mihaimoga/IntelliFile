@@ -304,6 +304,7 @@
 						<li>Version 1.51 (TBD):
 							<ul>
 								<li>Updated PJ Naughter's <code>CScintillaCtrl</code> library to the latest version available.</li>
+								<li>Updated <code>genUp4win</code> library to the latest version available.<br> This release adds <strong>ARM64</strong> <code>Debug</code> and <code>Release</code> configurations for <code>genUp4win</code> and <code>DemoApp</code> to the Visual Studio solutions. <code>CheckForUpdates</code> now reports a failed installer launch as an error and returns false instead of claiming success, and temporary files left behind by downloads are now cleaned up. <code>genUp4win.h</code> can be included from any source file without <code>windows.h</code> because <code>StatusCallback</code> is now exported by the DLL, so programs built with the new header need the <code>genUp4win.lib</code> and <code>genUp4win.dll</code> from the same build. The CMake build is fixed (the DLL links, <code>DemoApp</code> finds it, and CMake 3.20 is the new minimum), the <code>README</code>, <code>CMAKE_BUILD.md</code> and <code>AGENTS.md</code> are updated, and the version is bumped to 3.04.</li>
 							</ul>
 						</li>
 					</ul>

@@ -1,4 +1,4 @@
-/* Copyright (C) 2022-2026 Stefan-Mihai MOGA
+/* Copyright (C) 2022-2027 Stefan-Mihai MOGA
 This file is part of IntelliFile application developed by Stefan-Mihai MOGA.
 IntelliFile is an alternative Windows version to the famous Total Commander!
 
@@ -106,4 +106,4 @@ IntelliFile. If not, see <http://www.opensource.org/licenses/gpl-3.0.html>*/
 
 #define INSTALLER_URL _T("https://www.moga.doctor/freeware/IntelliFileSetup.msi")
 #define APPLICATION_URL _T("https://www.moga.doctor/freeware/IntelliFile.xml")
-#define USER_MANUAL_URL _T("https://www.moga.doctor/intellifile/")
+#define USER_MANUAL_URL _T("https://www.moga.doctor/freeware/IntelliFile.html")

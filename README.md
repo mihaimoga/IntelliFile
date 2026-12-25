@@ -104,7 +104,7 @@ The following programming languages are supported by _IntelliFile_:
 
 This roadmap outlines where _IntelliFile_ is heading. It brings together the features marked above as still under development, ideas suggested by users in [Discussions](https://github.com/mihaimoga/IntelliFile/discussions), and the maintenance work that goes into every release. Items are grouped by horizon rather than by date, and their order may change as feedback arrives or as the libraries _IntelliFile_ builds on evolve, so please treat it as a statement of intent, not a promise. For everything that has already shipped, see the [Release Notes](https://github.com/mihaimoga/IntelliFile/releases).
 
-_Last reviewed: November 2026 (version 1.51 in development)._
+_Last reviewed: December 2026 (version 1.51 in development)._
 
 ### Now (in progress and ongoing)
 
@@ -126,9 +126,9 @@ Archive handling and the FTP client both involve long-running operations that mu
 
 ### Under consideration (ideas, not yet committed)
 
-- **Localized user interface**: translated menus, commands and messages (suggested in [Discussion #2](https://github.com/mihaimoga/IntelliFile/discussions/2)).
+- **Localized user interface**: translated menus, commands and messages (suggested in [Discussion #2](https://github.com/mihaimoga/IntelliFile/discussions/2)). A first step is already in place: the _Check for Updates_ dialog shows its status messages in 11 languages, following the Windows interface language (provided by genUp4win).
 - **More syntax highlighting languages**: Lexilla already provides lexers for many languages that are not enabled yet, for example YAML, TOML, PowerShell, Ruby, Perl and Lua.
-- **Native ARM64 and high-DPI support**: a native ARM64 build for Windows on Arm devices (_IntelliFile_ is currently built for x86 and x64) and Per-Monitor V2 DPI awareness for a sharper interface on high-DPI and mixed-DPI displays.
+- **Native ARM64 and high-DPI support**: a native ARM64 build for Windows on Arm devices (_IntelliFile_ is currently built for x86 and x64) and Per-Monitor V2 DPI awareness for a sharper interface on high-DPI and mixed-DPI displays. The groundwork is partly in place: Scintilla, Lexilla, genUp4win and HexCtrl can already be built for ARM64, and HexCtrl is already Per-Monitor V2 DPI compliant, so what remains is mainly the application itself.
 
 ### Help shape the roadmap
 

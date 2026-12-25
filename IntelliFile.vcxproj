@@ -489,6 +489,7 @@ echo.
     <ClInclude Include="Base64Dlg.h" />
     <ClInclude Include="ChangeDriveDlg.h" />
     <ClInclude Include="CheckForUpdatesDlg.h" />
+    <ClInclude Include="ConfirmOperationDlg.h" />
     <ClInclude Include="EdgeWebBrowser.h" />
     <ClInclude Include="FileList.h" />
     <ClInclude Include="FileView.h" />
@@ -604,6 +605,7 @@ makehm /h /a afxhh.h IDW_,HIDW_,0x50000 "%(FullPath)" &gt;&gt; "hlp\HTMLDefines.
     <ClCompile Include="Base64Dlg.cpp" />
     <ClCompile Include="ChangeDriveDlg.cpp" />
     <ClCompile Include="CheckForUpdatesDlg.cpp" />
+    <ClCompile Include="ConfirmOperationDlg.cpp" />
     <ClCompile Include="EdgeWebBrowser.cpp" />
     <ClCompile Include="FileList.cpp" />
     <ClCompile Include="FileView.cpp" />

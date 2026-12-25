@@ -89,6 +89,8 @@ protected:
 	afx_msg void OnQuickAccess();
 	afx_msg void OnBase64EncodeDecode();
 	afx_msg void OnCommandPrompt();
+	afx_msg void OnConfirmOperations();
+	afx_msg void OnUpdateConfirmOperations(CCmdUI* pCmdUI);
 	afx_msg void OnTwitter();
 	afx_msg void OnLinkedin();
 	afx_msg void OnFacebook();

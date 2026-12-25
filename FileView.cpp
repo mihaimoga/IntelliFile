@@ -670,6 +670,38 @@ bool CFileView::SearchFile()
 	return true;
 }
 
+bool CFileView::ConfirmOperation(CConfirmOperationDlg::Operation nOperation, CFileView* pDestination, CFileList& arrSelection)
+{
+	CConfirmOperationDlg dlgConfirm(m_pMainFrame);
+	dlgConfirm.m_nOperation = nOperation;
+	dlgConfirm.m_strSource = m_pFileSystem.GetCurrentFolder();
+	if (nOperation != CConfirmOperationDlg::Operation::Delete)
+	{
+		dlgConfirm.m_strDestination = pDestination->m_pFileSystem.GetCurrentFolder();
+	}
+	for (INT_PTR nIndex = 0; nIndex < arrSelection.GetCount(); ++nIndex)
+	{
+		CFileData* pFileData = arrSelection.GetAt(nIndex);
+		ASSERT_VALID(pFileData);
+		CString strItem = pFileData->GetFileName();
+		if (pFileData->IsFolder())
+		{
+			strItem += _T('\\');
+		}
+		dlgConfirm.m_arrItems.Add(strItem);
+	}
+
+	if (dlgConfirm.DoModal() != IDOK)
+	{
+		return false;
+	}
+	if (dlgConfirm.m_bDoNotAskAgain)
+	{
+		theApp.SetConfirmOperations(false);
+	}
+	return true;
+}
+
 bool CFileView::CopyFile(CFileView* pDestination)
 {
 	CFileList arrSelection;
@@ -683,6 +715,10 @@ bool CFileView::CopyFile(CFileView* pDestination)
 	}
 	if (arrSelection.GetCount() > 0)
 	{
+		if (theApp.GetConfirmOperations() && !ConfirmOperation(CConfirmOperationDlg::Operation::Copy, pDestination, arrSelection))
+		{
+			return true; // canceled by the user
+		}
 		if (m_pFileSystem.CopyFile(&pDestination->m_pFileSystem, &arrSelection) && pDestination->Refresh() && Refresh(nullptr))
 		{
 			ASSERT_VALID(m_pMainFrame);
@@ -712,6 +748,10 @@ bool CFileView::MoveFile(CFileView* pDestination)
 	}
 	if (arrSelection.GetCount() > 0)
 	{
+		if (theApp.GetConfirmOperations() && !ConfirmOperation(CConfirmOperationDlg::Operation::Move, pDestination, arrSelection))
+		{
+			return true; // canceled by the user
+		}
 		if (m_pFileSystem.MoveFile(&pDestination->m_pFileSystem, &arrSelection) && pDestination->Refresh() && Refresh(nullptr))
 		{
 			ASSERT_VALID(m_pMainFrame);
@@ -762,7 +802,13 @@ bool CFileView::DeleteFile(CFileView* pDestination)
 	}
 	if (arrSelection.GetCount() > 0)
 	{
-		if (m_pFileSystem.DeleteFile(&pDestination->m_pFileSystem, &arrSelection) && Refresh(nullptr))
+		// read before asking, since the user may turn the confirmation off from the dialog
+		const bool bConfirmed = theApp.GetConfirmOperations();
+		if (bConfirmed && !ConfirmOperation(CConfirmOperationDlg::Operation::Delete, pDestination, arrSelection))
+		{
+			return true; // canceled by the user
+		}
+		if (m_pFileSystem.DeleteFile(&pDestination->m_pFileSystem, &arrSelection, bConfirmed) && Refresh(nullptr))
 		{
 			ASSERT_VALID(m_pMainFrame);
 			m_pMainFrame->HideMessageBar();

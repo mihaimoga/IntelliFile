@@ -38,7 +38,8 @@ END_MESSAGE_MAP()
 CIntelliFileApp::CIntelliFileApp() : m_pInstanceChecker(_T("IntelliFile")),
 m_pCreateLexer{ nullptr },
 m_hScintilla{ nullptr },
-m_hLexilla{ nullptr }
+m_hLexilla{ nullptr },
+m_bConfirmOperations{ true }
 {
 	EnableHtmlHelp();
 
@@ -154,6 +155,8 @@ BOOL CIntelliFileApp::InitInstance()
 
 	LoadStdProfileSettings(10);
 
+	m_bConfirmOperations = (GetInt(_T("ConfirmOperations"), 1) != 0);
+
 	InitContextMenuManager();
 
 	InitKeyboardManager();
@@ -204,6 +207,12 @@ int CIntelliFileApp::ExitInstance()
 	CoUninitialize();
 
 	return CWinAppEx::ExitInstance();
+}
+
+void CIntelliFileApp::SetConfirmOperations(bool bConfirmOperations)
+{
+	m_bConfirmOperations = bConfirmOperations;
+	WriteInt(_T("ConfirmOperations"), bConfirmOperations ? 1 : 0);
 }
 
 // CIntelliFileApp message handlers

@@ -11,6 +11,7 @@ _IntelliFile_ is a free (as in “free speech” and also as in “free beer”)
 **File handling:**
 
 - Extended copying, moving, renaming and deleting of entire trees.
+- Optional confirmation before copying, moving and deleting, showing the source and destination.
 - ~~Compare files by content, now with built-in text editor.~~
 - Encode/Decode files in Base64 format.
 - Show/select files with specific search pattern, size, date or contents.
@@ -69,6 +70,7 @@ The _IntelliFile_ menu features the application's most important functions:
 - **Favorite Folders**: Quick access folder.
 - **Base64 Encode/Decode**: Encodes/decodes files using Base64 standard.
 - **Command Prompt**: Opens a command prompt.
+- **Confirm Copy/Move/Delete**: Shows a prompt with the source and destination before `F5` (copy), `F6` (move) or `F8` (delete) starts. It is on by default; turn it off with this option or with the "Do not ask me again" check box of the prompt.
 
 ## Supported Programming Languages
 
@@ -123,7 +125,6 @@ Archive handling and the FTP client both involve long-running operations that mu
 
 ### Under consideration (ideas, not yet committed)
 
-- **Confirmation before copy and move**: an optional prompt showing the source and destination before `F5` or `F6` starts (suggested in [Discussion #2](https://github.com/mihaimoga/IntelliFile/discussions/2)).
 - **Current folder at the top of each pane**: today the current folder is only shown in the window title (suggested in [Discussion #2](https://github.com/mihaimoga/IntelliFile/discussions/2)).
 - **Localized user interface**: translated menus, commands and messages (suggested in [Discussion #2](https://github.com/mihaimoga/IntelliFile/discussions/2)).
 - **More syntax highlighting languages**: Lexilla already provides lexers for many languages that are not enabled yet, for example YAML, TOML, PowerShell, Ruby, Perl and Lua.

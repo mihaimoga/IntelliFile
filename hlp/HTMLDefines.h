@@ -19,6 +19,7 @@
 #define HID_COMMAND_PROMPT                      0x18010
 #define HID_SELECT_FILE                         0x18019
 #define HID_SEARCH_FILE                         0x1801A
+#define HID_CONFIRM_OPERATIONS                  0x1801D
  
 // Prompts (IDP_*) 
 #define HIDP_OLE_INIT_FAILED                    0x30064
@@ -50,6 +51,7 @@
 #define HIDD_ViewBinaryFileDlg                  0x20145
 #define HIDD_ViewAudioFileDlg                   0x20146
 #define HIDD_ViewImageFileDlg                   0x20147
+#define HIDD_ConfirmOperationDlg                0x2014F
  
 // Frame Controls (IDW_*) 
 // This is a part of the Microsoft Foundation Classes C++ library.

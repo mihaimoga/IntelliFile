@@ -60,6 +60,8 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWndEx)
 	ON_COMMAND(ID_BASE64_ENCODE_DECODE, &CMainFrame::OnBase64EncodeDecode)
 	ON_COMMAND(ID_QUICK_ACCESS, &CMainFrame::OnQuickAccess)
 	ON_COMMAND(ID_COMMAND_PROMPT, &CMainFrame::OnCommandPrompt)
+	ON_COMMAND(ID_CONFIRM_OPERATIONS, &CMainFrame::OnConfirmOperations)
+	ON_UPDATE_COMMAND_UI(ID_CONFIRM_OPERATIONS, &CMainFrame::OnUpdateConfirmOperations)
 	ON_COMMAND(IDC_TWITTER, &CMainFrame::OnTwitter)
 	ON_COMMAND(IDC_LINKEDIN, &CMainFrame::OnLinkedin)
 	ON_COMMAND(IDC_FACEBOOK, &CMainFrame::OnFacebook)
@@ -240,6 +242,15 @@ BOOL CMainFrame::PreTranslateMessage(MSG* pMsg)
 				case VK_MENU:
 				{
 					m_bMenuPressed = true;
+					break;
+				}
+				case VK_F6:
+				{
+					// F6 moves the selection on key up; keep the next pane accelerator from switching the active pane first
+					if (!m_bMenuPressed && GetKeyState(VK_CONTROL) >= 0 && GetKeyState(VK_SHIFT) >= 0)
+					{
+						return TRUE;
+					}
 					break;
 				}
 			}
@@ -580,6 +591,16 @@ void CMainFrame::OnCommandPrompt()
 	CFileView* pActiveView = (CFileView*)GetActiveView();
 	ASSERT_VALID(pActiveView);
 	VERIFY(pActiveView->CommandPrompt());
+}
+
+void CMainFrame::OnConfirmOperations()
+{
+	theApp.SetConfirmOperations(!theApp.GetConfirmOperations());
+}
+
+void CMainFrame::OnUpdateConfirmOperations(CCmdUI* pCmdUI)
+{
+	pCmdUI->SetCheck(theApp.GetConfirmOperations());
 }
 
 void CMainFrame::OnTwitter()

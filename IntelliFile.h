@@ -38,12 +38,17 @@ public:
 	Lexilla::CreateLexerFn m_pCreateLexer;
 	HINSTANCE m_hScintilla;
 	HINSTANCE m_hLexilla;
+	bool m_bConfirmOperations;
 
 // Overrides
 public:
 	virtual BOOL InitInstance();
 	virtual int ExitInstance();
 	HMODULE LoadLibraryFromApplicationDirectory(LPCTSTR lpFileName);
+
+	// Ask for confirmation before copying, moving or deleting files/folders
+	bool GetConfirmOperations() const { return m_bConfirmOperations; }
+	void SetConfirmOperations(bool bConfirmOperations);
 
 // Implementation
 

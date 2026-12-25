@@ -17,6 +17,7 @@ IntelliFile. If not, see <http://www.opensource.org/licenses/gpl-3.0.html>*/
 
 #include "MFCListView.h"
 #include "FileList.h"
+#include "ConfirmOperationDlg.h"
 
 class CMainFrame;
 
@@ -67,6 +68,7 @@ public:
 	bool EditFile();
 	bool SelectFile();
 	bool SearchFile();
+	bool ConfirmOperation(CConfirmOperationDlg::Operation nOperation, CFileView* pDestination, CFileList& arrSelection);
 	bool CopyFile(CFileView* pDestination);
 	bool MoveFile(CFileView* pDestination);
 	bool NewFolder(CFileView* pDestination);

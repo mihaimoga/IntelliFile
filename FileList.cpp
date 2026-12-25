@@ -1166,7 +1166,7 @@ bool CFileSystem::NewFolder(CFileSystem* pDestination, CString strNewFolderName)
 	return false;
 }
 
-bool CFileSystem::DeleteFile(CFileSystem* pDestination, CFileList* arrSelection)
+bool CFileSystem::DeleteFile(CFileSystem* pDestination, CFileList* arrSelection, bool bConfirmed)
 {
 	bool bRetVal = false;
 	HRESULT hResult = S_OK;
@@ -1174,12 +1174,17 @@ bool CFileSystem::DeleteFile(CFileSystem* pDestination, CFileList* arrSelection)
 	IShellItem* pShellItem = nullptr;
 	IShellItemArray* pShellItemArray = nullptr;
 	CString strDestination = pDestination->GetCurrentFolder();
+	DWORD dwFlags{ FOF_NOCONFIRMMKDIR | FOF_NOERRORUI | FOFX_SHOWELEVATIONPROMPT };
+	if (bConfirmed)
+	{
+		dwFlags |= FOF_NOCONFIRMATION; // the user has already confirmed the deletion
+	}
 
 	ASSERT(pDestination != nullptr);
 	ASSERT(arrSelection != nullptr);
 	if ((SUCCEEDED(hResult = CoCreateInstance(CLSID_FileOperation, nullptr, CLSCTX_ALL, IID_PPV_ARGS(&pFileOperation)))) &&
 		(SUCCEEDED(hResult = pFileOperation->SetOwnerWindow(m_hWndParent))) &&
-		(SUCCEEDED(hResult = pFileOperation->SetOperationFlags(FOF_NOCONFIRMMKDIR | FOF_NOERRORUI | FOFX_SHOWELEVATIONPROMPT))))
+		(SUCCEEDED(hResult = pFileOperation->SetOperationFlags(dwFlags))))
 	{
 		if (arrSelection->GetCount() == 1)
 		{

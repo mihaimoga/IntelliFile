@@ -138,6 +138,7 @@ public:
 
 	bool CopyFile(CFileSystem* pDestination, CFileList* arrSelection);
 	bool MoveFile(CFileSystem* pDestination, CFileList* arrSelection);
+	bool TransferFiles(bool bMove, const CStringArray& arrSources, const CString& strDestination);
 	bool NewFolder(CFileSystem* pDestination, CString strNewFolderName);
 	bool DeleteFile(CFileSystem* pDestination, CFileList* arrSelection, bool bConfirmed = false);
 	bool RenameFile(const CString& strOldFilePath, const CString& strNewFilePath);

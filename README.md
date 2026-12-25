@@ -17,7 +17,7 @@ _IntelliFile_ is a free (as in “free speech” and also as in “free beer”)
 - Encode/Decode files in Base64 format.
 - Show/select files with specific search pattern, size, date or contents.
 - Enhanced search function with full text search in any files across multiple drives, ~~even inside archives.~~
-- ~~Supports Drag & Drop with Explorer/the Desktop.~~
+- Supports Drag & Drop with Explorer/the Desktop.
 
 **FTP client:** 
 
@@ -73,6 +73,17 @@ The _IntelliFile_ menu features the application's most important functions:
 - **Command Prompt**: Opens a command prompt.
 - **Confirm Copy/Move/Delete**: Shows a prompt with the source and destination before `F5` (copy), `F6` (move) or `F8` (delete) starts. It is on by default; turn it off with this option or with the "Do not ask me again" check box of the prompt.
 
+## Drag & Drop
+
+Select one or more files and folders in a pane and drag them to the other pane, to a folder of a pane, to a _Windows Explorer_ window or to the Desktop. You can also drag files and folders from _Windows Explorer_ or the Desktop into either pane.
+
+- Dropping on a folder (or on `..`) puts the items inside it; dropping anywhere else in a pane puts them in the folder shown by that pane.
+- By default the items are moved when the destination is on the same drive and copied when it is on another drive.
+- Hold `Ctrl` to copy or `Shift` to move.
+- Drag with the right mouse button to choose **Copy Here** or **Move Here** from a menu when you drop.
+- With **Confirm Copy/Move/Delete** turned on, a prompt with the source and destination is shown before the dropped items are copied or moved.
+- Items cannot be dropped on themselves, inside themselves or into the folder they are already in.
+
 ## Supported Programming Languages
 
 The following programming languages are supported by _IntelliFile_:
@@ -114,7 +125,6 @@ _Last reviewed: December 2026 (version 1.51 in development)._
 
 ### Next (planned, next in line)
 
-- **Drag & Drop**: move and copy files between _IntelliFile_ and Windows Explorer or the Desktop.
 - **Compare files by content**: compare two files using the built-in text editor.
 
 ### Later (planned, larger efforts)

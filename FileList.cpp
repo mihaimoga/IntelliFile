@@ -1138,6 +1138,63 @@ bool CFileSystem::MoveFile(CFileSystem* pDestination, CFileList* arrSelection)
 	return bRetVal;
 }
 
+bool CFileSystem::TransferFiles(bool bMove, const CStringArray& arrSources, const CString& strDestination)
+{
+	bool bRetVal = false;
+	HRESULT hResult = S_OK;
+	IFileOperation* pFileOperation = nullptr;
+	IShellItem* pFolderItem = nullptr;
+
+	ASSERT(!arrSources.IsEmpty());
+	if ((SUCCEEDED(hResult = CoCreateInstance(CLSID_FileOperation, nullptr, CLSCTX_ALL, IID_PPV_ARGS(&pFileOperation)))) &&
+		(SUCCEEDED(hResult = pFileOperation->SetOwnerWindow(m_hWndParent))) &&
+		(SUCCEEDED(hResult = pFileOperation->SetOperationFlags(FOF_NOCONFIRMMKDIR | FOF_NOERRORUI | FOFX_SHOWELEVATIONPROMPT))) &&
+		(SUCCEEDED(hResult = SHCreateItemFromParsingName(strDestination, nullptr, IID_PPV_ARGS(&pFolderItem)))))
+	{
+		for (INT_PTR nIndex = 0; SUCCEEDED(hResult) && (nIndex < arrSources.GetCount()); ++nIndex)
+		{
+			IShellItem* pShellItem = nullptr;
+			if (SUCCEEDED(hResult = SHCreateItemFromParsingName(arrSources.GetAt(nIndex), nullptr, IID_PPV_ARGS(&pShellItem))))
+			{
+				if (bMove)
+				{
+					hResult = pFileOperation->MoveItem(pShellItem, pFolderItem, nullptr, nullptr);
+				}
+				else
+				{
+					hResult = pFileOperation->CopyItem(pShellItem, pFolderItem, nullptr, nullptr);
+				}
+				pShellItem->Release();
+				pShellItem = nullptr;
+			}
+		}
+
+		if (SUCCEEDED(hResult) && SUCCEEDED(hResult = pFileOperation->PerformOperations()))
+		{
+			bRetVal = true;
+		}
+	}
+
+	if (!bRetVal)
+	{
+		DisplayErrorBox(m_wndCaptionBar, bMove ? _T("CFileSystem::MoveFile") : _T("CFileSystem::CopyFile"), hResult);
+	}
+
+	if (pFolderItem != nullptr)
+	{
+		pFolderItem->Release();
+		pFolderItem = nullptr;
+	}
+
+	if (pFileOperation != nullptr)
+	{
+		pFileOperation->Release();
+		pFileOperation = nullptr;
+	}
+
+	return bRetVal;
+}
+
 bool CFileSystem::NewFolder(CFileSystem* pDestination, CString strNewFolderName)
 {
 	if (pDestination != nullptr)

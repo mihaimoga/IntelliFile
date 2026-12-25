@@ -517,6 +517,28 @@ void CMainFrame::OnSwitchViews()
 	}
 }
 
+bool CMainFrame::RefreshViews()
+{
+	CFileView* pActiveView = DYNAMIC_DOWNCAST(CFileView, GetActiveView());
+	if (pActiveView == nullptr)
+	{
+		pActiveView = m_wndRightFileView;
+	}
+	CFileView* pInactiveView = (pActiveView == m_wndLeftFileView) ? m_wndRightFileView : m_wndLeftFileView;
+
+	// the active pane goes last because refreshing a pane sets the window title
+	bool bRetVal = true;
+	if (pInactiveView != nullptr)
+	{
+		bRetVal = pInactiveView->Refresh(nullptr);
+	}
+	if (pActiveView != nullptr)
+	{
+		bRetVal = pActiveView->Refresh(nullptr) && bRetVal;
+	}
+	return bRetVal;
+}
+
 void CMainFrame::OnViewFile()
 {
 	CFileView* pActiveView = (CFileView*)GetActiveView();

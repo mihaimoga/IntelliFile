@@ -53,7 +53,7 @@
 						<li>Encode/Decode files in Base64 format.</li>
 						<li>Show/select files with specific search pattern, size, date or contents.</li>
 						<li>Enhanced search function with full text search in any files across multiple drives, <s>even inside archives.</s></li>
-						<li><s>Supports Drag & Drop with Explorer/the Desktop.</s></li>
+						<li>Supports Drag & Drop with Explorer/the Desktop.</li>
 					</ul>
 					<strong>FTP client:</strong><br>
 					<ul>
@@ -106,6 +106,17 @@
 						<li><strong>Confirm Copy/Move/Delete</strong>: Shows a prompt with the source and destination before <kbd>F5</kbd> (copy), <kbd>F6</kbd> (move) or <kbd>F8</kbd> (delete) starts. It is on by default; turn it off with this option or with the &quot;Do not ask me again&quot; check box of the prompt.</li>
 					</ul>
 
+					<h2>Drag &amp; Drop</h2>
+					<p>Select one or more files and folders in a pane and drag them to the other pane, to a folder of a pane, to a <em>Windows Explorer</em> window or to the Desktop. You can also drag files and folders from <em>Windows Explorer</em> or the Desktop into either pane.</p>
+					<ul>
+						<li>Dropping on a folder (or on <code>..</code>) puts the items inside it; dropping anywhere else in a pane puts them in the folder shown by that pane.</li>
+						<li>By default the items are moved when the destination is on the same drive and copied when it is on another drive.</li>
+						<li>Hold <kbd>Ctrl</kbd> to copy or <kbd>Shift</kbd> to move.</li>
+						<li>Drag with the right mouse button to choose <strong>Copy Here</strong> or <strong>Move Here</strong> from a menu when you drop.</li>
+						<li>With <strong>Confirm Copy/Move/Delete</strong> turned on, a prompt with the source and destination is shown before the dropped items are copied or moved.</li>
+						<li>Items cannot be dropped on themselves, inside themselves or into the folder they are already in.</li>
+					</ul>
+
 					<h2>Supported Programming Languages</h2>
 					<p>The following programming languages are supported by <em>IntelliFile</em>:</p>
 					<ul>
@@ -146,7 +157,6 @@
 
 					<h3>Next <small class="text-body-secondary fw-normal">planned, next in line</small></h3>
 					<ul>
-						<li><strong>Drag &amp; Drop</strong>: move and copy files between <em>IntelliFile</em> and Windows Explorer or the Desktop.</li>
 						<li><strong>Compare files by content</strong>: compare two files using the built-in text editor.</li>
 					</ul>
 

@@ -30,6 +30,7 @@ IntelliFile. If not, see <http://www.opensource.org/licenses/gpl-3.0.html>*/
 #include "ViewAudioFileDlg.h"
 #include "ViewImageFileDlg.h"
 #include "ViewBinaryFileDlg.h"
+#include "Messages.h"
 
 #include <Shobjidl.h>
 #include <ShlObj.h>
@@ -59,9 +60,13 @@ CFileView::~CFileView()
 BEGIN_MESSAGE_MAP(CFileView, CMFCListView)
 	ON_WM_SIZE()
 	ON_WM_SETFOCUS()
+	ON_WM_DESTROY()
 	ON_NOTIFY(NM_DBLCLK, ID_MFCLISTCTRL, OnDblClickEntry)
 	ON_NOTIFY(NM_RCLICK, ID_MFCLISTCTRL, OnContextMenu)
 	ON_NOTIFY(LVN_ENDLABELEDIT, ID_MFCLISTCTRL, OnEndLabelEdit)
+	ON_NOTIFY(LVN_BEGINDRAG, ID_MFCLISTCTRL, OnBeginDrag)
+	ON_NOTIFY(LVN_BEGINRDRAG, ID_MFCLISTCTRL, OnBeginDrag)
+	ON_MESSAGE(MSG_DROP_FILES, OnDropFiles)
 END_MESSAGE_MAP()
 
 // CFileView diagnostics
@@ -184,6 +189,8 @@ void CFileView::OnInitialUpdate()
 		GetListCtrl().InsertColumn(1, _T("Size"), LVCFMT_CENTER, SIZE_COLUMN_LENGTH);
 		GetListCtrl().InsertColumn(2, _T("Date"), LVCFMT_CENTER, DATE_COLUMN_LENGTH);
 		GetListCtrl().InsertColumn(3, _T("Attr"), LVCFMT_CENTER, ATTR_COLUMN_LENGTH);
+
+		RegisterDropTargets();
 	}
 }
 
@@ -254,6 +261,54 @@ void CFileView::OnSetFocus(CWnd* /*pOldWnd*/)
 	CString strCurrentFolder = m_pFileSystem.GetCurrentFolder();
 	// m_pMainFrame->SetStatusBar(strCurrentFolder);
 	m_pMainFrame->SetWindowText(strCurrentFolder + _T(" - IntelliFile"));
+}
+
+void CFileView::OnDestroy()
+{
+	RevokeDropTargets();
+	CMFCListView::OnDestroy();
+}
+
+void CFileView::OnBeginDrag(NMHDR* /*pNMHDR*/, LRESULT* pResult)
+{
+	if (pResult != nullptr) *pResult = 0;
+	DragFiles();
+}
+
+LRESULT CFileView::OnDropFiles(WPARAM /*wParam*/, LPARAM /*lParam*/)
+{
+	std::unique_ptr<CDropRequest> pRequest = std::move(m_pDropRequest);
+	if ((pRequest == nullptr) || pRequest->m_arrSources.IsEmpty())
+	{
+		return 0;
+	}
+
+	ASSERT_VALID(m_pMainFrame);
+	DWORD dwEffect = pRequest->m_dwEffect;
+	if (pRequest->m_bRightButton)
+	{
+		dwEffect = ChooseDropEffect(*pRequest);
+	}
+	else if (theApp.GetConfirmOperations() && !ConfirmDrop(*pRequest))
+	{
+		dwEffect = DROPEFFECT_NONE; // canceled by the user
+	}
+	if (dwEffect == DROPEFFECT_NONE)
+	{
+		return 0;
+	}
+
+	const bool bTransferred = m_pFileSystem.TransferFiles(dwEffect == DROPEFFECT_MOVE, pRequest->m_arrSources, pRequest->m_strDestination);
+	const bool bRefreshed = m_pMainFrame->RefreshViews();
+	if (bTransferred && bRefreshed)
+	{
+		m_pMainFrame->HideMessageBar();
+	}
+	else
+	{
+		m_pMainFrame->RecalcLayout();
+	}
+	return 0;
 }
 
 BOOL CFileView::PreTranslateMessage(MSG* pMsg)
@@ -673,13 +728,12 @@ bool CFileView::SearchFile()
 
 bool CFileView::ConfirmOperation(CConfirmOperationDlg::Operation nOperation, CFileView* pDestination, CFileList& arrSelection)
 {
-	CConfirmOperationDlg dlgConfirm(m_pMainFrame);
-	dlgConfirm.m_nOperation = nOperation;
-	dlgConfirm.m_strSource = m_pFileSystem.GetCurrentFolder();
+	CString strDestination;
 	if (nOperation != CConfirmOperationDlg::Operation::Delete)
 	{
-		dlgConfirm.m_strDestination = pDestination->m_pFileSystem.GetCurrentFolder();
+		strDestination = pDestination->m_pFileSystem.GetCurrentFolder();
 	}
+	CStringArray arrItems;
 	for (INT_PTR nIndex = 0; nIndex < arrSelection.GetCount(); ++nIndex)
 	{
 		CFileData* pFileData = arrSelection.GetAt(nIndex);
@@ -689,8 +743,18 @@ bool CFileView::ConfirmOperation(CConfirmOperationDlg::Operation nOperation, CFi
 		{
 			strItem += _T('\\');
 		}
-		dlgConfirm.m_arrItems.Add(strItem);
+		arrItems.Add(strItem);
 	}
+	return ConfirmTransfer(nOperation, m_pFileSystem.GetCurrentFolder(), strDestination, arrItems);
+}
+
+bool CFileView::ConfirmTransfer(CConfirmOperationDlg::Operation nOperation, const CString& strSource, const CString& strDestination, const CStringArray& arrItems)
+{
+	CConfirmOperationDlg dlgConfirm(m_pMainFrame);
+	dlgConfirm.m_nOperation = nOperation;
+	dlgConfirm.m_strSource = strSource;
+	dlgConfirm.m_strDestination = strDestination;
+	dlgConfirm.m_arrItems.Copy(arrItems);
 
 	if (dlgConfirm.DoModal() != IDOK)
 	{
@@ -701,6 +765,25 @@ bool CFileView::ConfirmOperation(CConfirmOperationDlg::Operation nOperation, CFi
 		theApp.SetConfirmOperations(false);
 	}
 	return true;
+}
+
+bool CFileView::ConfirmDrop(const CDropRequest& request)
+{
+	const bool bSingleFolder = !request.m_strSourceFolder.IsEmpty();
+	CStringArray arrItems;
+	for (INT_PTR nIndex = 0; nIndex < request.m_arrSources.GetCount(); ++nIndex)
+	{
+		const CString& strSource = request.m_arrSources.GetAt(nIndex);
+		CString strItem = bSingleFolder ? strSource.Mid(request.m_strSourceFolder.GetLength()) : strSource;
+		const DWORD dwAttributes = ::GetFileAttributes(strSource);
+		if ((dwAttributes != INVALID_FILE_ATTRIBUTES) && ((dwAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0))
+		{
+			strItem += _T('\\');
+		}
+		arrItems.Add(strItem);
+	}
+	const CConfirmOperationDlg::Operation nOperation = (request.m_dwEffect == DROPEFFECT_MOVE) ? CConfirmOperationDlg::Operation::Move : CConfirmOperationDlg::Operation::Copy;
+	return ConfirmTransfer(nOperation, bSingleFolder ? request.m_strSourceFolder : CString(_T("(multiple folders)")), request.m_strDestination, arrItems);
 }
 
 bool CFileView::CopyFile(CFileView* pDestination)
@@ -865,4 +948,138 @@ bool CFileView::CommandPrompt()
 		}
 	}
 	return true;
+}
+
+bool CFileView::CanAcceptDrop() const
+{
+	// a modal dialog, like the one confirming a previous drop, disables the main window
+	return (m_pDropRequest == nullptr) && (m_hWnd != nullptr) && ::IsWindowEnabled(::GetAncestor(m_hWnd, GA_ROOT));
+}
+
+void CFileView::QueueDrop(std::unique_ptr<CDropRequest> pRequest)
+{
+	m_pDropRequest = std::move(pRequest);
+	PostMessage(MSG_DROP_FILES);
+}
+
+void CFileView::RegisterDropTargets()
+{
+	// the folder label, the list and its header cover the whole pane and OLE does not look for a drop target in the parent windows
+	const HWND hList = GetListCtrl().GetSafeHwnd();
+	const HWND arrWindows[] = { m_hWnd, hList, (hList != nullptr) ? ListView_GetHeader(hList) : nullptr, m_mfcCurrentFolderCtrl.GetSafeHwnd() };
+	for (const HWND hWnd : arrWindows)
+	{
+		if ((hWnd == nullptr) || !::IsWindow(hWnd))
+		{
+			continue;
+		}
+		CFileDropTarget* pDropTarget = new CFileDropTarget(this, hWnd);
+		if (SUCCEEDED(::RegisterDragDrop(hWnd, pDropTarget)))
+		{
+			m_arrDropWindows.push_back(hWnd);
+		}
+		pDropTarget->Release();
+	}
+}
+
+void CFileView::RevokeDropTargets()
+{
+	for (const HWND hWnd : m_arrDropWindows)
+	{
+		if (::IsWindow(hWnd))
+		{
+			::RevokeDragDrop(hWnd);
+		}
+	}
+	m_arrDropWindows.clear();
+	m_pDropRequest.reset();
+}
+
+DWORD CFileView::ChooseDropEffect(const CDropRequest& request)
+{
+	static constexpr UINT COMMAND_COPY = 1;
+	static constexpr UINT COMMAND_MOVE = 2;
+	static constexpr UINT COMMAND_CANCEL = 3;
+
+	CMenu menu;
+	if (!menu.CreatePopupMenu())
+	{
+		return DROPEFFECT_NONE;
+	}
+	menu.AppendMenu(MF_STRING | (((request.m_dwAllowedEffects & DROPEFFECT_COPY) != 0) ? MF_ENABLED : MF_GRAYED), COMMAND_COPY, _T("&Copy Here"));
+	menu.AppendMenu(MF_STRING | (((request.m_dwAllowedEffects & DROPEFFECT_MOVE) != 0) ? MF_ENABLED : MF_GRAYED), COMMAND_MOVE, _T("&Move Here"));
+	menu.AppendMenu(MF_SEPARATOR);
+	menu.AppendMenu(MF_STRING, COMMAND_CANCEL, _T("Cancel"));
+	::SetMenuDefaultItem(menu.GetSafeHmenu(), (request.m_dwEffect == DROPEFFECT_MOVE) ? COMMAND_MOVE : COMMAND_COPY, FALSE);
+
+	::SetForegroundWindow(::GetAncestor(m_hWnd, GA_ROOT)); // otherwise the menu does not close when the user clicks elsewhere
+	switch (menu.TrackPopupMenu(TPM_RETURNCMD | TPM_RIGHTBUTTON, request.m_ptScreen.x, request.m_ptScreen.y, this))
+	{
+		case COMMAND_COPY:
+		{
+			return DROPEFFECT_COPY;
+		}
+		case COMMAND_MOVE:
+		{
+			return DROPEFFECT_MOVE;
+		}
+		default:
+		{
+			return DROPEFFECT_NONE;
+		}
+	}
+}
+
+bool CFileView::DragFiles()
+{
+	const CString strCurrentFolder = m_pFileSystem.GetCurrentFolder();
+	std::vector<ITEMIDLIST*> arrItemIDList;
+	CItemIdArrayReleaser itemIDListReleaser(arrItemIDList);
+	int nListItem = GetListCtrl().GetNextItem(-1, LVNI_SELECTED);
+	while (nListItem != -1)
+	{
+		CFileData* pFileData = m_pFileSystem.GetAt(static_cast<int>(GetListCtrl().GetItemData(nListItem)));
+		ASSERT(pFileData != nullptr);
+		if ((pFileData != nullptr) && (pFileData->GetFileName() != _T("..")))
+		{
+			ITEMIDLIST* pItemIDList = nullptr;
+			if (SUCCEEDED(::SHParseDisplayName(strCurrentFolder + pFileData->GetFileName(), nullptr, &pItemIDList, 0, nullptr)) && (pItemIDList != nullptr))
+			{
+				arrItemIDList.push_back(pItemIDList);
+			}
+		}
+		nListItem = GetListCtrl().GetNextItem(nListItem, LVNI_SELECTED);
+	}
+	if (arrItemIDList.empty())
+	{
+		return false;
+	}
+
+	std::vector<LPCITEMIDLIST> arrChildren(arrItemIDList.begin(), arrItemIDList.end());
+	IShellItemArray* pShellItemArray = nullptr;
+	IDataObject* pDataObject = nullptr;
+	HRESULT hResult = ::SHCreateShellItemArrayFromIDLists(static_cast<UINT>(arrChildren.size()), arrChildren.data(), &pShellItemArray);
+	if (SUCCEEDED(hResult))
+	{
+		hResult = pShellItemArray->BindToHandler(nullptr, BHID_DataObject, IID_PPV_ARGS(&pDataObject));
+		pShellItemArray->Release();
+	}
+	if (FAILED(hResult))
+	{
+		DisplayErrorBox(m_pFileSystem.GetWindow(), _T("CFileView::DragFiles"), hResult);
+		return false;
+	}
+
+	// the list control is the window the Shell asks for the drag image of the selected items
+	DWORD dwEffect = DROPEFFECT_NONE;
+	hResult = ::SHDoDragDrop(GetListCtrl().GetSafeHwnd(), pDataObject, nullptr, DROPEFFECT_COPY | DROPEFFECT_MOVE | DROPEFFECT_LINK, &dwEffect);
+	pDataObject->Release();
+	if (hResult == DRAGDROP_S_DROP)
+	{
+		// a target that moves the files itself reports no effect, so the panes are refreshed whatever the effect is
+		ASSERT_VALID(m_pMainFrame);
+		m_pMainFrame->RefreshViews();
+		return true;
+	}
+	return SUCCEEDED(hResult);
 }

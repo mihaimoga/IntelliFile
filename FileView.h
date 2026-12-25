@@ -18,6 +18,7 @@ IntelliFile. If not, see <http://www.opensource.org/licenses/gpl-3.0.html>*/
 #include "MFCListView.h"
 #include "FileList.h"
 #include "ConfirmOperationDlg.h"
+#include "FileDropTarget.h"
 
 class CMainFrame;
 
@@ -47,6 +48,9 @@ public:
 	virtual BOOL PreTranslateMessage(MSG* pMsg);
 	afx_msg void OnEndLabelEdit(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnSetFocus(CWnd* pOldWnd);
+	afx_msg void OnDestroy();
+	afx_msg void OnBeginDrag(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg LRESULT OnDropFiles(WPARAM wParam, LPARAM lParam);
 
 public:
 	bool m_bInitialized;
@@ -69,12 +73,27 @@ public:
 	bool SelectFile();
 	bool SearchFile();
 	bool ConfirmOperation(CConfirmOperationDlg::Operation nOperation, CFileView* pDestination, CFileList& arrSelection);
+	bool ConfirmTransfer(CConfirmOperationDlg::Operation nOperation, const CString& strSource, const CString& strDestination, const CStringArray& arrItems);
 	bool CopyFile(CFileView* pDestination);
 	bool MoveFile(CFileView* pDestination);
 	bool NewFolder(CFileView* pDestination);
 	bool DeleteFile(CFileView* pDestination);
 	bool QuickAccess();
 	bool CommandPrompt();
+
+	bool CanAcceptDrop() const;
+	void QueueDrop(std::unique_ptr<CDropRequest> pRequest);
+
+protected:
+	void RegisterDropTargets();
+	void RevokeDropTargets();
+	bool DragFiles();
+	DWORD ChooseDropEffect(const CDropRequest& request);
+	bool ConfirmDrop(const CDropRequest& request);
+
+protected:
+	std::unique_ptr<CDropRequest> m_pDropRequest;	// files dropped on this pane, waiting to be copied or moved
+	std::vector<HWND> m_arrDropWindows;				// windows registered as drop targets
 
 	DECLARE_MESSAGE_MAP()
 };

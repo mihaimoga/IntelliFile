@@ -407,6 +407,9 @@
     <ClInclude Include="ConfirmOperationDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="FileDropTarget.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="IntelliFile.cpp">
@@ -545,6 +548,9 @@
       <Filter>HexCtrl\src\dep</Filter>
     </ClCompile>
     <ClCompile Include="ConfirmOperationDlg.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FileDropTarget.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

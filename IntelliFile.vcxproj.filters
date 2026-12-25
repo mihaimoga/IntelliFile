@@ -22,16 +22,16 @@
       <Extensions>htm;html</Extensions>
     </Filter>
     <Filter Include="HexCtrl">
-      <UniqueIdentifier>{644d7f5b-ba2d-4fe6-9dad-3c5fa83434ce}</UniqueIdentifier>
+      <UniqueIdentifier>{1b344eb6-c8f6-4d97-a50f-62b7040c75ec}</UniqueIdentifier>
     </Filter>
     <Filter Include="HexCtrl\src">
-      <UniqueIdentifier>{64a1117e-a742-407f-96f5-36a8f0ab3937}</UniqueIdentifier>
+      <UniqueIdentifier>{1d13e412-0cc5-4938-8064-f5a5fbc745df}</UniqueIdentifier>
     </Filter>
     <Filter Include="HexCtrl\src\res">
-      <UniqueIdentifier>{557f80a8-a9dd-4484-a8d2-7f37cefcef74}</UniqueIdentifier>
+      <UniqueIdentifier>{e9190131-fe05-41d9-bf98-8c94144f3c87}</UniqueIdentifier>
     </Filter>
     <Filter Include="HexCtrl\src\dep">
-      <UniqueIdentifier>{7746de67-5631-46f9-b413-8704fa17a7a5}</UniqueIdentifier>
+      <UniqueIdentifier>{30b796ed-8613-460e-8d94-0a8f2e213f64}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -293,10 +293,10 @@
     <None Include="SoftwareContentRegister.html" />
     <None Include="packages.config" />
     <None Include="IntelliFile.html" />
+    <None Include="AGENTS.md" />
     <None Include="HexCtrl\HexCtrl\src\res\IDJ_HEXCTRL_KEYBIND.json">
       <Filter>HexCtrl\src\res</Filter>
     </None>
-    <None Include="AGENTS.md" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IntelliFile.h">
@@ -398,17 +398,17 @@
     <ClInclude Include="ImageCtrl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="HexCtrl\HexCtrl\HexCtrl.h">
-      <Filter>HexCtrl</Filter>
-    </ClInclude>
-    <ClInclude Include="HexCtrl\HexCtrl\src\res\HexCtrlRes.h">
-      <Filter>HexCtrl\src\res</Filter>
-    </ClInclude>
     <ClInclude Include="ConfirmOperationDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="FileDropTarget.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HexCtrl\HexCtrl\HexCtrl.h">
+      <Filter>HexCtrl</Filter>
+    </ClInclude>
+    <ClInclude Include="HexCtrl\HexCtrl\src\res\HexCtrlRes.h">
+      <Filter>HexCtrl\src\res</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -505,6 +505,12 @@
     <ClCompile Include="ImageCtrl.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="ConfirmOperationDlg.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FileDropTarget.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="HexCtrl\HexCtrl\src\CHexDlgBkmMgr.ixx">
       <Filter>HexCtrl\src</Filter>
     </ClCompile>
@@ -529,6 +535,9 @@
     <ClCompile Include="HexCtrl\HexCtrl\src\CHexDlgTemplMgr.ixx">
       <Filter>HexCtrl\src</Filter>
     </ClCompile>
+    <ClCompile Include="HexCtrl\HexCtrl\src\CHexHistory.ixx">
+      <Filter>HexCtrl\src</Filter>
+    </ClCompile>
     <ClCompile Include="HexCtrl\HexCtrl\src\CHexSelection.ixx">
       <Filter>HexCtrl\src</Filter>
     </ClCompile>
@@ -546,12 +555,6 @@
     </ClCompile>
     <ClCompile Include="HexCtrl\HexCtrl\src\dep\HexCtrl_StrToNum.ixx">
       <Filter>HexCtrl\src\dep</Filter>
-    </ClCompile>
-    <ClCompile Include="ConfirmOperationDlg.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="FileDropTarget.cpp">
-      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

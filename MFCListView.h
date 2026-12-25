@@ -37,6 +37,8 @@ public:
 #endif
 
 protected:
+	CStatic m_mfcCurrentFolderCtrl;
+	int m_nCurrentFolderHeight;
 	CSortListCtrl m_mfcListCtrl;
 
 protected:

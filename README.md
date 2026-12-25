@@ -12,6 +12,7 @@ _IntelliFile_ is a free (as in “free speech” and also as in “free beer”)
 
 - Extended copying, moving, renaming and deleting of entire trees.
 - Optional confirmation before copying, moving and deleting, showing the source and destination.
+- Current folder shown at the top of each pane.
 - ~~Compare files by content, now with built-in text editor.~~
 - Encode/Decode files in Base64 format.
 - Show/select files with specific search pattern, size, date or contents.
@@ -125,7 +126,6 @@ Archive handling and the FTP client both involve long-running operations that mu
 
 ### Under consideration (ideas, not yet committed)
 
-- **Current folder at the top of each pane**: today the current folder is only shown in the window title (suggested in [Discussion #2](https://github.com/mihaimoga/IntelliFile/discussions/2)).
 - **Localized user interface**: translated menus, commands and messages (suggested in [Discussion #2](https://github.com/mihaimoga/IntelliFile/discussions/2)).
 - **More syntax highlighting languages**: Lexilla already provides lexers for many languages that are not enabled yet, for example YAML, TOML, PowerShell, Ruby, Perl and Lua.
 - **Native ARM64 and high-DPI support**: a native ARM64 build for Windows on Arm devices (_IntelliFile_ is currently built for x86 and x64) and Per-Monitor V2 DPI awareness for a sharper interface on high-DPI and mixed-DPI displays.

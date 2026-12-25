@@ -85,6 +85,7 @@ IntelliFile. If not, see <http://www.opensource.org/licenses/gpl-3.0.html>*/
 #include <cctype>
 
 #define ID_MFCLISTCTRL (WM_USER+0x1234)
+#define ID_CURRENTFOLDER (WM_USER+0x1235)
 
 #define SIZE_COLUMN_LENGTH 60
 #define DATE_COLUMN_LENGTH 120

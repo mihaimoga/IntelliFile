@@ -483,6 +483,7 @@ bool CFileView::Refresh(CString* strNewFolderName)
 	ASSERT_VALID(m_pMainFrame);
 	CString strCurrentFolder = m_pFileSystem.GetCurrentFolder();
 	// m_pMainFrame->SetStatusBar(strCurrentFolder);
+	m_mfcCurrentFolderCtrl.SetWindowText(strCurrentFolder);
 	m_pMainFrame->SetWindowText(strCurrentFolder + _T(" - IntelliFile"));
 
 	return bRetVal;

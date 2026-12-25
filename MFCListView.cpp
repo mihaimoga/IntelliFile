@@ -21,12 +21,16 @@ IntelliFile. If not, see <http://www.opensource.org/licenses/gpl-3.0.html>*/
 #include "MFCListView.h"
 #include "FileView.h"
 
+// vertical space between the text of the current folder and the border around it
+static constexpr int CURRENT_FOLDER_PADDING = 2;
+
 // CMFCListView
 
 IMPLEMENT_DYNCREATE(CMFCListView, CFormView)
 
 CMFCListView::CMFCListView()
 	: CFormView(CMFCListView::IDD)
+	, m_nCurrentFolderHeight(0)
 {
 }
 
@@ -72,6 +76,20 @@ int CMFCListView::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	if (!m_mfcListCtrl.Create(WS_CHILD | WS_VISIBLE | LVS_REPORT | LVS_SHOWSELALWAYS | LVS_EDITLABELS, CRect(0, 0, 0, 0), this, ID_MFCLISTCTRL))
 		return -1;
 
+	// created after the list so that the list stays the first control reached with the arrow keys
+	if (!m_mfcCurrentFolderCtrl.CreateEx(WS_EX_CLIENTEDGE, _T("STATIC"), _T(""), WS_CHILD | WS_VISIBLE | SS_LEFTNOWORDWRAP | SS_CENTERIMAGE | SS_PATHELLIPSIS | SS_NOPREFIX, CRect(0, 0, 0, 0), this, ID_CURRENTFOLDER))
+		return -1;
+
+	CFont* pFont = m_mfcListCtrl.GetFont();
+	m_mfcCurrentFolderCtrl.SetFont((pFont != nullptr) ? pFont : GetFont());
+
+	CClientDC dc(&m_mfcCurrentFolderCtrl);
+	CFont* pOldFont = dc.SelectObject(m_mfcCurrentFolderCtrl.GetFont());
+	TEXTMETRIC textMetric{};
+	dc.GetTextMetrics(&textMetric);
+	dc.SelectObject(pOldFont);
+	m_nCurrentFolderHeight = textMetric.tmHeight + 2 * (::GetSystemMetrics(SM_CYEDGE) + CURRENT_FOLDER_PADDING);
+
 	return 0;
 }
 
@@ -86,8 +104,11 @@ void CMFCListView::OnSize(UINT nType, int cx, int cy)
 {
 	CFormView::OnSize(nType, cx, cy);
 
+	if (m_mfcCurrentFolderCtrl.GetSafeHwnd() != nullptr)
+		m_mfcCurrentFolderCtrl.MoveWindow(0, 0, cx, m_nCurrentFolderHeight);
+
 	if (m_mfcListCtrl.GetSafeHwnd() != nullptr)
-		m_mfcListCtrl.MoveWindow(0, 0, cx, cy);
+		m_mfcListCtrl.MoveWindow(0, m_nCurrentFolderHeight, cx, (cy > m_nCurrentFolderHeight) ? cy - m_nCurrentFolderHeight : 0);
 }
 
 BOOL CMFCListView::OnEraseBkgnd(CDC* pDC)

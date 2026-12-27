@@ -72,6 +72,7 @@ public:
 	bool EditFile();
 	bool SelectFile();
 	bool SearchFile();
+	bool CompareFiles(CFileView* pOtherView);
 	bool ConfirmOperation(CConfirmOperationDlg::Operation nOperation, CFileView* pDestination, CFileList& arrSelection);
 	bool ConfirmTransfer(CConfirmOperationDlg::Operation nOperation, const CString& strSource, const CString& strDestination, const CStringArray& arrItems);
 	bool CopyFile(CFileView* pDestination);
@@ -90,6 +91,7 @@ protected:
 	bool DragFiles();
 	DWORD ChooseDropEffect(const CDropRequest& request);
 	bool ConfirmDrop(const CDropRequest& request);
+	void GetCompareFiles(CStringArray& arrFiles);
 
 protected:
 	std::unique_ptr<CDropRequest> m_pDropRequest;	// files dropped on this pane, waiting to be copied or moved

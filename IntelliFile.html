@@ -49,7 +49,7 @@
 						<li>Extended copying, moving, renaming and deleting of entire trees.</li>
 						<li>Optional confirmation before copying, moving and deleting, showing the source and destination.</li>
 						<li>Current folder shown at the top of each pane.</li>
-						<li><s>Compare files by content, now with built-in text editor.</s></li>
+						<li>Compare files by content, now with built-in text editor.</li>
 						<li>Encode/Decode files in Base64 format.</li>
 						<li>Show/select files with specific search pattern, size, date or contents.</li>
 						<li>Enhanced search function with full text search in any files across multiple drives, <s>even inside archives.</s></li>
@@ -96,6 +96,7 @@
 						<li><strong>Edit File</strong>: Edits current selected file.</li>
 						<li><strong>Select File</strong>: Shows/selects files with specific search pattern, size, date or contents.</li>
 						<li><strong>Search File(s)</strong>: Enhanced search function with full text search in any files.</li>
+						<li><strong>Compare Files</strong>: Compares two files by content, side by side, with the differences highlighted.</li>
 						<li><strong>Copy File/Folder</strong>: Copies current selected file(s)/folder(s).</li>
 						<li><strong>Move File/Folder</strong>: Moves current selected file(s)/folder(s).</li>
 						<li><strong>New Folder</strong>: Creates a new folder.</li>
@@ -115,6 +116,18 @@
 						<li>Drag with the right mouse button to choose <strong>Copy Here</strong> or <strong>Move Here</strong> from a menu when you drop.</li>
 						<li>With <strong>Confirm Copy/Move/Delete</strong> turned on, a prompt with the source and destination is shown before the dropped items are copied or moved.</li>
 						<li>Items cannot be dropped on themselves, inside themselves or into the folder they are already in.</li>
+					</ul>
+
+					<h2>Compare Files</h2>
+					<p>Select two files in a pane, or one file in each pane, and choose <strong>Compare Files</strong> to see them side by side in the built-in text editor, with the differences highlighted. The files are only read, never changed.</p>
+					<ul>
+						<li>With two files selected in the same pane, the first one in the list is shown on the left. With one file selected in each pane, the file of the left pane is shown on the left. A pane without a selection is represented by its current item.</li>
+						<li>Changed lines are yellow, lines found only in the left file are red and lines found only in the right file are green. Grey filler lines keep both sides aligned, and the words that changed inside a changed line are marked as well.</li>
+						<li>The status line shows which difference is selected and how many there are. Use <strong>Previous</strong> and <strong>Next</strong> (or <kbd>Alt</kbd>+<kbd>Up</kbd> and <kbd>Alt</kbd>+<kbd>Down</kbd>) to move from one difference to another; placing the cursor in a difference selects it too.</li>
+						<li>Scrolling and zooming (<kbd>Ctrl</kbd> + mouse wheel) are shared by both sides, so they always show the same lines.</li>
+						<li>The path and the encoding (ANSI, UTF-8 or UTF-16) of each file are shown above it.</li>
+						<li>The window can be resized and remembers its size. Press <kbd>Esc</kbd> or <strong>Close</strong> to leave it.</li>
+						<li>Instead of the window, a message is shown when the files are identical, when they differ only in their line endings or encoding, when one of them is a binary file or when one of them is larger than 32 MB.</li>
 					</ul>
 
 					<h2>Supported Programming Languages</h2>
@@ -153,11 +166,6 @@
 						<li><strong>Up-to-date components</strong>: each release picks up the latest Scintilla and Lexilla (syntax highlighting), HexCtrl (binary viewer), Microsoft Edge WebView2 (embedded web preview) and genUp4win (automatic updates).</li>
 						<li><strong>Stability, security and performance</strong>: bug fixes, security updates and performance tuning continue alongside new features.</li>
 						<li><strong>Refreshed UI icons</strong>: groundwork has started, with the FatCow &ldquo;Farm-Fresh Web Icons&rdquo; set added to the repository as the source of UI icon assets.</li>
-					</ul>
-
-					<h3>Next <small class="text-body-secondary fw-normal">planned, next in line</small></h3>
-					<ul>
-						<li><strong>Compare files by content</strong>: compare two files using the built-in text editor.</li>
 					</ul>
 
 					<h3>Later <small class="text-body-secondary fw-normal">planned, larger efforts</small></h3>

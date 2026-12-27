@@ -30,6 +30,7 @@ IntelliFile. If not, see <http://www.opensource.org/licenses/gpl-3.0.html>*/
 #include "ViewAudioFileDlg.h"
 #include "ViewImageFileDlg.h"
 #include "ViewBinaryFileDlg.h"
+#include "CompareFilesDlg.h"
 #include "Messages.h"
 
 #include <Shobjidl.h>
@@ -724,6 +725,60 @@ bool CFileView::SearchFile()
 	dlgSearchFile.m_strCurrentFolder = m_pFileSystem.GetCurrentFolder();
 	dlgSearchFile.DoModal();
 	return true;
+}
+
+bool CFileView::CompareFiles(CFileView* pOtherView)
+{
+	CStringArray arrFiles;
+	GetCompareFiles(arrFiles);
+	CString strLeftPath;
+	CString strRightPath;
+	if (arrFiles.GetCount() == 2)
+	{
+		// two files of the same pane are compared in the order of the list
+		strLeftPath = arrFiles.GetAt(0);
+		strRightPath = arrFiles.GetAt(1);
+	}
+	else if (arrFiles.GetCount() == 1)
+	{
+		CStringArray arrOtherFiles;
+		pOtherView->GetCompareFiles(arrOtherFiles);
+		if (arrOtherFiles.GetCount() == 1)
+		{
+			// the file of the left pane is shown on the left side
+			strLeftPath = m_bIsLeftPane ? arrFiles.GetAt(0) : arrOtherFiles.GetAt(0);
+			strRightPath = m_bIsLeftPane ? arrOtherFiles.GetAt(0) : arrFiles.GetAt(0);
+		}
+	}
+	if (strLeftPath.IsEmpty() || strRightPath.IsEmpty())
+	{
+		AfxMessageBox(_T("Select two files, or one file in each pane, to compare."), MB_ICONINFORMATION);
+		return true;
+	}
+
+	CCompareFilesDlg dlgCompareFiles(this);
+	dlgCompareFiles.m_strLeftPath = strLeftPath;
+	dlgCompareFiles.m_strRightPath = strRightPath;
+	dlgCompareFiles.DoModal();
+	return true;
+}
+
+void CFileView::GetCompareFiles(CStringArray& arrFiles)
+{
+	const CString strFolder = m_pFileSystem.GetCurrentFolder();
+	// when nothing is selected, the item under the cursor stands for the pane
+	const int nItemState = (GetListCtrl().GetSelectedCount() > 0) ? LVNI_SELECTED : LVNI_FOCUSED;
+	int nListItem = GetListCtrl().GetNextItem(-1, nItemState);
+	while (nListItem != -1)
+	{
+		CFileData* pFileData = m_pFileSystem.GetAt(static_cast<int>(GetListCtrl().GetItemData(nListItem)));
+		ASSERT(pFileData != nullptr);
+		if ((pFileData != nullptr) && !pFileData->IsFolder())
+		{
+			arrFiles.Add(strFolder + pFileData->GetFileName());
+		}
+		nListItem = GetListCtrl().GetNextItem(nListItem, nItemState);
+	}
 }
 
 bool CFileView::ConfirmOperation(CConfirmOperationDlg::Operation nOperation, CFileView* pDestination, CFileList& arrSelection)

@@ -13,7 +13,7 @@ _IntelliFile_ is a free (as in “free speech” and also as in “free beer”)
 - Extended copying, moving, renaming and deleting of entire trees.
 - Optional confirmation before copying, moving and deleting, showing the source and destination.
 - Current folder shown at the top of each pane.
-- ~~Compare files by content, now with built-in text editor.~~
+- Compare files by content, now with built-in text editor.
 - Encode/Decode files in Base64 format.
 - Show/select files with specific search pattern, size, date or contents.
 - Enhanced search function with full text search in any files across multiple drives, ~~even inside archives.~~
@@ -64,6 +64,7 @@ The _IntelliFile_ menu features the application's most important functions:
 - **Edit File**: Edits current selected file.
 - **Select File**: Shows/selects files with specific search pattern, size, date or contents.
 - **Search File(s)**: Enhanced search function with full text search in any files.
+- **Compare Files**: Compares two files by content, side by side, with the differences highlighted.
 - **Copy File/Folder**: Copies current selected file(s)/folder(s).
 - **Move File/Folder**: Moves current selected file(s)/folder(s).
 - **New Folder**: Creates a new folder.
@@ -83,6 +84,18 @@ Select one or more files and folders in a pane and drag them to the other pane, 
 - Drag with the right mouse button to choose **Copy Here** or **Move Here** from a menu when you drop.
 - With **Confirm Copy/Move/Delete** turned on, a prompt with the source and destination is shown before the dropped items are copied or moved.
 - Items cannot be dropped on themselves, inside themselves or into the folder they are already in.
+
+## Compare Files
+
+Select two files in a pane, or one file in each pane, and choose **Compare Files** to see them side by side in the built-in text editor, with the differences highlighted. The files are only read, never changed.
+
+- With two files selected in the same pane, the first one in the list is shown on the left. With one file selected in each pane, the file of the left pane is shown on the left. A pane without a selection is represented by its current item.
+- Changed lines are yellow, lines found only in the left file are red and lines found only in the right file are green. Grey filler lines keep both sides aligned, and the words that changed inside a changed line are marked as well.
+- The status line shows which difference is selected and how many there are. Use **Previous** and **Next** (or `Alt`+`Up` and `Alt`+`Down`) to move from one difference to another; placing the cursor in a difference selects it too.
+- Scrolling and zooming (`Ctrl` + mouse wheel) are shared by both sides, so they always show the same lines.
+- The path and the encoding (ANSI, UTF-8 or UTF-16) of each file are shown above it.
+- The window can be resized and remembers its size. Press `Esc` or **Close** to leave it.
+- Instead of the window, a message is shown when the files are identical, when they differ only in their line endings or encoding, when one of them is a binary file or when one of them is larger than 32 MB.
 
 ## Supported Programming Languages
 
@@ -122,10 +135,6 @@ _Last reviewed: December 2026 (version 1.51 in development)._
 - **Up-to-date components**: each release picks up the latest Scintilla and Lexilla (syntax highlighting), HexCtrl (binary viewer), Microsoft Edge WebView2 (embedded web preview) and genUp4win (automatic updates).
 - **Stability, security and performance**: bug fixes, security updates and performance tuning continue alongside new features.
 - **Refreshed UI icons**: groundwork has started, with the FatCow “Farm-Fresh Web Icons” set added to the repository as the source of UI icon assets.
-
-### Next (planned, next in line)
-
-- **Compare files by content**: compare two files using the built-in text editor.
 
 ### Later (planned, larger efforts)
 

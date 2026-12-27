@@ -53,6 +53,7 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWndEx)
 	ON_COMMAND(ID_EDIT_FILE, &CMainFrame::OnEditFile)
 	ON_COMMAND(ID_SELECT_FILE, &CMainFrame::OnSelectFile)
 	ON_COMMAND(ID_SEARCH_FILE, &CMainFrame::OnSearchFile)
+	ON_COMMAND(ID_COMPARE_FILES, &CMainFrame::OnCompareFiles)
 	ON_COMMAND(ID_COPY_FILE, &CMainFrame::OnCopyFile)
 	ON_COMMAND(ID_MOVE_FILE, &CMainFrame::OnMoveFile)
 	ON_COMMAND(ID_NEW_FOLDER, &CMainFrame::OnNewFolder)
@@ -565,6 +566,13 @@ void CMainFrame::OnSearchFile()
 	CFileView* pActiveView = (CFileView*)GetActiveView();
 	ASSERT_VALID(pActiveView);
 	VERIFY(pActiveView->SearchFile());
+}
+
+void CMainFrame::OnCompareFiles()
+{
+	CFileView* pActiveView = static_cast<CFileView*>(GetActiveView());
+	ASSERT_VALID(pActiveView);
+	VERIFY(pActiveView->CompareFiles(pActiveView->m_bIsLeftPane ? m_wndRightFileView : m_wndLeftFileView));
 }
 
 void CMainFrame::OnCopyFile()

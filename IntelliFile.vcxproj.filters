@@ -401,6 +401,12 @@
     <ClInclude Include="ConfirmOperationDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CompareFilesDlg.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="FileDiff.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="FileDropTarget.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -506,6 +512,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="ConfirmOperationDlg.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="CompareFilesDlg.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FileDiff.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="FileDropTarget.cpp">
